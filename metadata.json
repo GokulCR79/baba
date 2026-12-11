@@ -1,0 +1,6 @@
+{
+  "name": "AXION",
+  "description": "Empowering Innovation with Power & Wisdom — Interactive Cyber-Ancient Mask-Reveal Experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
