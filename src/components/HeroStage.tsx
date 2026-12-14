@@ -3,13 +3,10 @@ import { ArrowRight, Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { AxionEmblem } from './AxionEmblem';
 import { ParticleCanvas, type SpotlightCoords } from './ParticleCanvas';
 import { audioSynth } from '../utils/audioSynth';
+import heroPhoto from '../assets/hero-photo.jpg';
 
-const BASE_STATUE_URL =
-  'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/statu-image.png';
-const HOVER_STATUE_URL =
-  'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/statu-image-hover.png';
-const MASK_FALLBACK_URL =
-  'https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/statu-image-mask.png';
+const BASE_HERO_URL = heroPhoto;
+const HOVER_HERO_URL = heroPhoto;
 
 export type NavSection = 'home' | 'about' | 'services' | 'contact';
 
@@ -48,7 +45,6 @@ export function HeroStage({
   const haloRef = useRef<HTMLDivElement | null>(null);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [maskSrc, setMaskSrc] = useState(HOVER_STATUE_URL);
   const [baseError, setBaseError] = useState(false);
   const [maskError, setMaskError] = useState(false);
 
@@ -197,49 +193,61 @@ export function HeroStage({
     <section
       id="home"
       ref={heroRef}
-      aria-label="AXION Interactive Cyber-Ancient Hero"
+      aria-label="OUR JOURNEY Interactive Hero"
       className="relative flex h-screen min-h-[680px] w-full flex-col justify-between overflow-hidden bg-black select-none"
     >
-      {/* Layer 1 & 2: Full-Bleed Dual-Layer Statue Stage */}
+      {/* Layer 1 & 2: Full-Bleed Dual-Layer Portrait Stage */}
       <div className="pointer-events-none absolute inset-0 z-[1] bg-black">
-        {/* Styled fallback backdrop if remote assets fail */}
+        {/* Styled fallback backdrop if assets fail */}
         {baseError && (
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_45%,rgba(16,185,129,0.22),rgba(2,44,34,0.35)_38%,#000000_74%)]" />
         )}
 
-        {/* Base Classical Statue Image */}
+        {/* Base Monochrome Portrait Image */}
         {!baseError && (
-          <img
-            src={BASE_STATUE_URL}
-            alt="Classical Greek sculpture bust rendered on deep obsidian background"
-            referrerPolicy="no-referrer"
-            draggable={false}
-            onError={() => setBaseError(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[75%_center] opacity-85 md:object-right md:opacity-100"
-          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-full md:right-[4%] md:w-[60%] lg:right-[6%] lg:w-[48%]"
+            style={{
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 18%, black 86%, transparent 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 18%, black 86%, transparent 100%)',
+            }}
+          >
+            <img
+              src={BASE_HERO_URL}
+              alt="Portrait backdrop rendered on deep obsidian background"
+              draggable={false}
+              onError={() => setBaseError(true)}
+              className="pointer-events-none h-full w-full object-cover object-[center_18%] opacity-75 grayscale contrast-125 brightness-[0.45] md:opacity-90"
+            />
+          </div>
         )}
 
-        {/* Masked Illuminated Green Cyber Statue Layer (100% Pixel-to-Pixel Aligned) */}
+        {/* Masked Full-Color Illuminated Portrait Layer (100% Pixel-to-Pixel Aligned) */}
         <div
           ref={maskLayerRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
         >
           {!maskError ? (
-            <img
-              src={maskSrc}
-              alt=""
-              referrerPolicy="no-referrer"
-              draggable={false}
-              onError={() => {
-                if (maskSrc === HOVER_STATUE_URL) {
-                  setMaskSrc(MASK_FALLBACK_URL);
-                } else {
-                  setMaskError(true);
-                }
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-full md:right-[4%] md:w-[60%] lg:right-[6%] lg:w-[48%]"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, black 18%, black 86%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, black 18%, black 86%, transparent 100%)',
               }}
-              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[75%_center] opacity-90 md:object-right md:opacity-100"
-            />
+            >
+              <img
+                src={HOVER_HERO_URL}
+                alt=""
+                draggable={false}
+                onError={() => setMaskError(true)}
+                className="pointer-events-none h-full w-full object-cover object-[center_18%] saturate-110 contrast-105 brightness-105"
+              />
+            </div>
           ) : (
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_68%_46%,rgba(0,255,157,0.55),rgba(16,185,129,0.2)_40%,transparent_75%)]" />
           )}
@@ -289,15 +297,15 @@ export function HeroStage({
           <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/40 bg-black/80 text-[#00ff9d] shadow-[0_0_15px_rgba(0,255,157,0.2)] transition-all duration-200 group-hover:border-[#00ff9d] group-hover:shadow-[0_0_22px_rgba(0,255,157,0.4)]">
             <AxionEmblem className="h-5 w-5" />
           </span>
-          <span className="font-syne whitespace-nowrap text-2xl font-extrabold tracking-wider text-white">
-            AXION
+          <span className="font-syne whitespace-nowrap text-lg font-extrabold tracking-wider text-white sm:text-xl xl:text-2xl">
+            OUR JOURNEY
           </span>
         </a>
 
         {/* Desktop Glass Navigation Capsule */}
         <nav
           aria-label="Primary Navigation"
-          className="nav-capsule pointer-events-auto hidden items-center gap-1 rounded-full px-3 py-1.5 md:flex"
+          className="nav-capsule pointer-events-auto hidden items-center gap-1 rounded-full px-3 py-1.5 lg:flex"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
@@ -350,7 +358,7 @@ export function HeroStage({
               onOpenPortal();
             }}
             onMouseEnter={() => audioSynth.playHover()}
-            className="hidden shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-black shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all duration-200 hover:bg-brand-400 hover:shadow-[0_0_28px_rgba(0,255,157,0.55)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d] focus-visible:ring-offset-2 focus-visible:ring-offset-black md:inline-flex"
+            className="hidden shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-brand-500 px-5 py-2.5 text-sm font-bold text-black shadow-[0_0_20px_rgba(16,185,129,0.4)] transition-all duration-200 hover:bg-brand-400 hover:shadow-[0_0_28px_rgba(0,255,157,0.55)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d] focus-visible:ring-offset-2 focus-visible:ring-offset-black lg:inline-flex"
           >
             Explore Portal
           </button>
@@ -363,7 +371,7 @@ export function HeroStage({
             }}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="glass-btn flex h-10 w-10 items-center justify-center rounded-full text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d] md:hidden"
+            className="glass-btn flex h-10 w-10 items-center justify-center rounded-full text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d] lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -373,7 +381,7 @@ export function HeroStage({
       {/* Mobile Expanded Menu Drawer (z-40) */}
       <div
         aria-hidden={!mobileMenuOpen}
-        className={`fixed inset-x-4 top-20 z-40 transition-all duration-200 md:hidden ${
+        className={`fixed inset-x-4 top-20 z-40 transition-all duration-200 lg:hidden ${
           mobileMenuOpen
             ? 'pointer-events-auto translate-y-0 opacity-100'
             : 'pointer-events-none -translate-y-3 opacity-0'
@@ -437,17 +445,17 @@ export function HeroStage({
               aria-hidden="true"
               className="h-2 w-2 animate-pulse rounded-full bg-[#00ff9d] shadow-[0_0_8px_#00ff9d]"
             />
-            <span>Cyber-AXION Intelligence</span>
+            <span>OUR JOURNEY</span>
           </div>
 
           {/* Giant Display Title */}
-          <h1 className="font-syne text-5xl font-extrabold leading-[0.95] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] sm:text-7xl xl:text-8xl">
-            AXION
+          <h1 className="font-syne text-4xl font-extrabold leading-[0.95] tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] sm:text-6xl xl:text-7xl">
+            OUR JOURNEY
           </h1>
 
           {/* Sub-headline */}
           <p className="max-w-xl text-lg font-light tracking-wide text-slate-200 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] sm:text-2xl">
-            Empowering Innovation with Power &amp; Wisdom
+            Two ordinary people, one extraordinary story
           </p>
 
           {/* Dual Action Buttons */}
@@ -492,7 +500,7 @@ export function HeroStage({
               handleNavClick('contact');
             }}
             onMouseEnter={() => audioSynth.playHover()}
-            aria-label="Connect with AXION on Facebook"
+            aria-label="Connect with OUR JOURNEY on Facebook"
             className="glass-btn flex h-9 w-9 items-center justify-center rounded-full text-slate-300 hover:text-[#00ff9d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d]"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
@@ -506,7 +514,7 @@ export function HeroStage({
               handleNavClick('contact');
             }}
             onMouseEnter={() => audioSynth.playHover()}
-            aria-label="Connect with AXION on Instagram"
+            aria-label="Connect with OUR JOURNEY on Instagram"
             className="glass-btn flex h-9 w-9 items-center justify-center rounded-full text-slate-300 hover:text-[#00ff9d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d]"
           >
             <svg
@@ -529,7 +537,7 @@ export function HeroStage({
               handleNavClick('contact');
             }}
             onMouseEnter={() => audioSynth.playHover()}
-            aria-label="Connect with AXION on X"
+            aria-label="Connect with OUR JOURNEY on X"
             className="glass-btn flex h-9 w-9 items-center justify-center rounded-full text-slate-300 hover:text-[#00ff9d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d]"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
@@ -543,7 +551,7 @@ export function HeroStage({
           type="button"
           onClick={() => handleNavClick('about')}
           onMouseEnter={() => audioSynth.playHover()}
-          aria-label="Scroll down to discover AXION"
+          aria-label="Scroll down to discover OUR JOURNEY"
           className="pointer-events-auto group flex cursor-pointer flex-col items-center gap-1.5 rounded-full p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff9d]"
         >
           <span className="flex h-[36px] w-[22px] justify-center rounded-full border border-white/30 bg-black/50 pt-1.5 backdrop-blur-sm transition-colors group-hover:border-[#00ff9d]/70">

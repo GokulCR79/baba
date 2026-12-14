@@ -42,7 +42,7 @@ export function PortalDrawer({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="AXION Optical & Audio Portal"
+      aria-label="OUR JOURNEY Optical & Audio Portal"
       className="fixed inset-0 z-50 flex justify-end"
     >
       {/* Backdrop Scrim */}
@@ -64,7 +64,7 @@ export function PortalDrawer({
               </span>
               <div>
                 <h2 className="font-syne text-lg font-bold tracking-wide text-white">
-                  AXION Portal
+                  OUR JOURNEY Portal
                 </h2>
                 <p className="text-xs text-slate-400">Optical mask &amp; acoustic calibration</p>
               </div>

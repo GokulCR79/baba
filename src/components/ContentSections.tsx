@@ -120,7 +120,7 @@ export function ContentSections({ onNavigate, onOpenPortal }: ContentSectionsPro
 
           <div className="space-y-8 lg:col-span-7">
             <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              AXION builds digital systems anchored in permanence. Just as classical architecture
+              OUR JOURNEY builds digital systems anchored in permanence. Just as classical architecture
               relies on exact geometric harmony, modern software demands disciplined engineering,
               tactile responsiveness, and unmistakable clarity under pressure.
             </p>
@@ -387,7 +387,7 @@ export function ContentSections({ onNavigate, onOpenPortal }: ContentSectionsPro
               <AxionEmblem className="h-4 w-4" />
             </span>
             <span className="font-syne text-lg font-extrabold tracking-wider text-white">
-              AXION
+              OUR JOURNEY
             </span>
           </div>
 
@@ -422,7 +422,7 @@ export function ContentSections({ onNavigate, onOpenPortal }: ContentSectionsPro
             </button>
           </div>
 
-          <p className="text-xs text-slate-500">© {new Date().getFullYear()} AXION Intelligence.</p>
+          <p className="text-xs text-slate-500">© {new Date().getFullYear()} OUR JOURNEY.</p>
         </div>
       </footer>
     </div>
